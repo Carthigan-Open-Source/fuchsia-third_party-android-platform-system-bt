@@ -35,6 +35,10 @@ source_set("sbc_decoder") {
   include_dirs = [ "decoder/include" ]
 }
 
+config("sbc_encoder_includes_config") {
+  include_dirs = ["encoder/include"]
+}
+
 source_set("sbc_encoder") {
   sources = [
     "encoder/srce/sbc_analysis.c",
@@ -47,11 +51,7 @@ source_set("sbc_encoder") {
     "encoder/srce/sbc_packing.c",
   ]
 
-  include_dirs = [
-    "encoder/include",
-    "//internal_include",
-    "//stack/include",
-  ]
+  public_configs = [":sbc_encoder_includes_config"]
 }
 
 static_library("sbc") {
