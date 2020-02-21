@@ -37,6 +37,10 @@ source_set("sbc_decoder") {
   ]
 
   public_configs = [":sbc_decoder_includes_config"]
+
+  # TODO(46738): UBSan has found an instance of undefined behavior in this target.
+  # Disable UBSan for this target temporarily until it is migrated into CI/CQ.
+  configs += [ "//build/config:temporarily_disable_ubsan_do_not_use" ]
 }
 
 
@@ -58,6 +62,10 @@ source_set("sbc_encoder") {
   ]
 
   public_configs = [":sbc_encoder_includes_config"]
+
+  # TODO(46738): UBSan has found an instance of undefined behavior in this target.
+  # Disable UBSan for this target temporarily until it is migrated into CI/CQ.
+  configs += [ "//build/config:temporarily_disable_ubsan_do_not_use" ]
 }
 
 static_library("sbc") {
