@@ -18,6 +18,13 @@ config("sbc_decoder_includes_config") {
   include_dirs = [ "decoder/include" ]
 }
 
+config("sbc_warnings") {
+  cflags = [
+    "-Wno-conversion",
+    "-Wno-implicit-fallthrough",
+  ]
+}
+
 source_set("sbc_decoder") {
   sources = [
     "decoder/srce/alloc.c",
@@ -36,14 +43,12 @@ source_set("sbc_decoder") {
     "decoder/srce/synthesis-sbc.c",
   ]
 
+  configs += [ ":sbc_warnings" ]
   public_configs = [ ":sbc_decoder_includes_config" ]
 
   # TODO(46738): UBSan has found an instance of undefined behavior in this target.
   # Disable UBSan for this target temporarily until it is migrated into CI/CQ.
   configs += [ "//build/config:temporarily_disable_ubsan_do_not_use" ]
-
-  # TODO(fxb/58162): delete the below and fix compiler warnings
-  configs += [ "//build/config:Wno-conversion" ]
 }
 
 config("sbc_encoder_includes_config") {
@@ -62,14 +67,12 @@ source_set("sbc_encoder") {
     "encoder/srce/sbc_packing.c",
   ]
 
+  configs += [ ":sbc_warnings" ]
   public_configs = [ ":sbc_encoder_includes_config" ]
 
   # TODO(46738): UBSan has found an instance of undefined behavior in this target.
   # Disable UBSan for this target temporarily until it is migrated into CI/CQ.
   configs += [ "//build/config:temporarily_disable_ubsan_do_not_use" ]
-
-  # TODO(fxb/58162): delete the below and fix compiler warnings
-  configs += [ "//build/config:Wno-conversion" ]
 }
 
 static_library("sbc") {
